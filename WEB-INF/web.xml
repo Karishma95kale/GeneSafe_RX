@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee 
+         http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+         version="3.0">
+
+  <display-name>GeneSafeRx - Drug Response Risk Prediction</display-name>
+
+  <!-- Welcome Files: landing.html as default entry page with index.html fallback -->
+  <welcome-file-list>
+    <welcome-file>landing.html</welcome-file>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+
+  <!-- Authentication Filter -->
+  <filter>
+    <filter-name>AuthenticationFilter</filter-name>
+    <filter-class>AuthenticationFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>AuthenticationFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!-- Risk Prediction Servlet -->
+  <servlet>
+    <servlet-name>RiskServlet</servlet-name>
+    <servlet-class>RiskServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>RiskServlet</servlet-name>
+    <url-pattern>/predict</url-pattern>
+  </servlet-mapping>
+
+  <!-- Prediction History Servlet -->
+  <servlet>
+    <servlet-name>PredictionHistoryServlet</servlet-name>
+    <servlet-class>PredictionHistoryServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>PredictionHistoryServlet</servlet-name>
+    <url-pattern>/PredictionHistoryServlet</url-pattern>
+  </servlet-mapping>
+
+  <!-- Doctor Login Servlet -->
+  <servlet>
+    <servlet-name>LoginServlet</servlet-name>
+    <servlet-class>LoginServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LoginServlet</servlet-name>
+    <url-pattern>/login</url-pattern>
+  </servlet-mapping>
+
+  <!-- Doctor Logout Servlet -->
+  <servlet>
+    <servlet-name>LogoutServlet</servlet-name>
+    <servlet-class>LogoutServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LogoutServlet</servlet-name>
+    <url-pattern>/logout</url-pattern>
+  </servlet-mapping>
+
+  <!-- Session Configuration: 30 minutes inactivity timeout -->
+  <session-config>
+    <session-timeout>30</session-timeout>
+  </session-config>
+
+</web-app>

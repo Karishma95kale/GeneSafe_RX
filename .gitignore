@@ -1,0 +1,11 @@
+.env
+_war_stage/
+deploy/
+bin/
+bin_tests/
+*.class
+*.war
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

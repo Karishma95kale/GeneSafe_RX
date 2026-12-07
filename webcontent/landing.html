@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeneSafeRx — Genetic-Based Drug Response Risk Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <style>
+        /* Landing Page Specific Enhancements */
+        .hero-section {
+            background: linear-gradient(180deg, var(--color-white) 0%, var(--color-bg) 100%);
+            padding: 5rem 1.5rem 4rem;
+            border-bottom: 1px solid var(--color-border);
+            text-align: center;
+        }
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .badge-academic {
+            background-color: var(--color-mint);
+            color: var(--color-dark-teal);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.35rem 0.9rem;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--color-navy);
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+        }
+        .hero-title span {
+            color: var(--color-teal);
+        }
+        .hero-lead {
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+        .hero-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .hero-pill {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            padding: 0.45rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            color: var(--color-navy);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--color-teal);
+        }
+
+        /* Section Layouts */
+        .section {
+            padding: 5rem 1.5rem;
+        }
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3.5rem;
+        }
+        .section-kicker {
+            color: var(--color-teal);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--color-navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* How it works grid */
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .flow-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .flow-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-teal);
+        }
+        .flow-step-num {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--color-border);
+            line-height: 1;
+        }
+        .flow-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: var(--color-mint);
+            color: var(--color-dark-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+        }
+        .flow-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--color-navy);
+            margin-bottom: 0.6rem;
+        }
+        .flow-desc {
+            font-size: 0.92rem;
+            color: var(--color-text-secondary);
+            line-height: 1.55;
+        }
+
+        /* Capabilities Grid */
+        .caps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .cap-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .cap-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .cap-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background-color: var(--color-navy);
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .cap-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--color-navy);
+        }
+        .cap-desc {
+            font-size: 0.92rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Tech Stack Table / Cards */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .tech-box {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            border-left: 4px solid var(--color-teal);
+        }
+        .tech-box h4 {
+            color: var(--color-navy);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .tech-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            background: var(--color-bg);
+            color: var(--color-teal);
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.6rem;
+        }
+        .tech-box p {
+            font-size: 0.88rem;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Project Scope Box */
+        .scope-box {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-sm);
+        }
+        .scope-list {
+            list-style: none;
+            margin-top: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .scope-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--color-text-primary);
+        }
+        .scope-bullet {
+            color: var(--color-teal);
+            font-weight: 800;
+            font-size: 1.1rem;
+            line-height: 1.2;
+        }
+
+        /* Large Disclaimer Section */
+        .disclaimer-section {
+            background-color: #FEF3C7;
+            border-top: 1px solid #FCD34D;
+            border-bottom: 1px solid #FCD34D;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+        .disclaimer-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .disclaimer-badge {
+            background: #92400E;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+        .disclaimer-heading {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #78350F;
+            margin-bottom: 0.5rem;
+        }
+        .disclaimer-body {
+            font-size: 0.9rem;
+            color: #92400E;
+            line-height: 1.55;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="landing.html" class="brand">
+                <div class="brand-icon">🧬</div>
+                <div>
+                    <span class="brand-title">GeneSafeRx</span>
+                    <span class="brand-subtitle">Pharmacogenomics Decision Support</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link">Overview</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#capabilities" class="nav-link">Capabilities</a></li>
+                <li><a href="#technology" class="nav-link">Technology</a></li>
+                <li><a href="#scope" class="nav-link">Scope</a></li>
+            </ul>
+            <div>
+                <!-- Real Doctor Login Button navigating to real login page -->
+                <a href="login.jsp" class="btn btn-teal">
+                    <span>👨‍⚕️</span> Doctor Login
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="about" class="hero-section">
+        <div class="hero-inner">
+            <div class="badge-academic">
+                <span>🔬</span> Academic Research Prototype • Warfarin Risk Modeling
+            </div>
+            <h1 class="hero-title">
+                Machine Learning System for <span>Drug Response Risk Prediction</span>
+            </h1>
+            <p class="hero-lead">
+                GeneSafeRx combines deterministic clinical pharmacogenetic guidelines with machine learning
+                random forest classification to predict patient-specific Warfarin sensitivity risks from 
+                <strong>CYP2C9</strong> and <strong>VKORC1</strong> genetic biomarkers.
+            </p>
+            <div class="hero-actions">
+                <a href="login.jsp" class="btn btn-teal btn-lg">
+                    <span>🔒</span> Access Doctor Portal
+                </a>
+                <a href="#how-it-works" class="btn btn-outline-navy btn-lg">
+                    Explore Architecture & Workflow
+                </a>
+            </div>
+            <div class="hero-pills">
+                <div class="hero-pill">
+                    <div class="hero-pill-dot"></div> Target Drug: <strong>Warfarin</strong>
+                </div>
+                <div class="hero-pill">
+                    <div class="hero-pill-dot"></div> Gene 1: <strong>CYP2C9 (*1, *2, *3)</strong>
+                </div>
+                <div class="hero-pill">
+                    <div class="hero-pill-dot"></div> Gene 2: <strong>VKORC1 (-1639G>A)</strong>
+                </div>
+                <div class="hero-pill">
+                    <div class="hero-pill-dot"></div> Dual-Engine: <strong>Rules + ML Consensus</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section">
+        <div class="section-header">
+            <span class="section-kicker">Clinical Pipeline</span>
+            <h2 class="section-title">How GeneSafeRx Analyzes Drug Risk</h2>
+            <p class="section-desc">
+                A multi-stage deterministic and empirical pipeline designed to cross-verify risk evaluations.
+            </p>
+        </div>
+
+        <div class="flow-grid">
+            <!-- Step 1 -->
+            <div class="flow-card">
+                <div class="flow-step-num">01</div>
+                <div class="flow-icon">🧪</div>
+                <h3 class="flow-title">Genomic Biomarker Profiling</h3>
+                <p class="flow-desc">
+                    Captures patient genotype markers for CYP2C9 (metabolizer clearance) and VKORC1 (pharmacological sensitivity), along with age, gender, and weight metrics.
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flow-card">
+                <div class="flow-step-num">02</div>
+                <div class="flow-icon">⚖️</div>
+                <h3 class="flow-title">Deterministic Rule Engine</h3>
+                <p class="flow-desc">
+                    Evaluates CPIC-aligned guideline matrices to calculate metabolic clearance scores (F1), sensitivity phenotype weights (F2), and clinical risk categories (F3).
+                </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flow-card">
+                <div class="flow-step-num">03</div>
+                <div class="flow-icon">🤖</div>
+                <h3 class="flow-title">Random Forest Classifier</h3>
+                <p class="flow-desc">
+                    A 6-feature trained scikit-learn Random Forest model calculates empirical sensitivity probabilities and predicts risk distribution via Python FastAPI microservice.
+                </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flow-card">
+                <div class="flow-step-num">04</div>
+                <div class="flow-icon">🎯</div>
+                <h3 class="flow-title">Consensus Risk Synthesis</h3>
+                <p class="flow-desc">
+                    Compares Rule-Engine and ML outputs to establish consensus status (Full Agreement vs Discrepancy), persisting a comprehensive audit log into MySQL database.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Capabilities Section -->
+    <section id="capabilities" class="section" style="background-color: var(--color-white); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+        <div class="section-header">
+            <span class="section-kicker">System Strengths</span>
+            <h2 class="section-title">Key Capabilities</h2>
+            <p class="section-desc">
+                Architected for pharmacogenomic research rigor, fault tolerance, and clinical workflow fidelity.
+            </p>
+        </div>
+
+        <div class="caps-grid">
+            <div class="cap-card">
+                <div class="cap-header">
+                    <div class="cap-icon">🔄</div>
+                    <h3 class="cap-title">Dual-Engine Cross-Validation</h3>
+                </div>
+                <p class="cap-desc">
+                    Prevents black-box vulnerability by corroborating statistical machine learning probabilities with deterministic clinical guidelines.
+                </p>
+            </div>
+
+            <div class="cap-card">
+                <div class="cap-header">
+                    <div class="cap-icon">🛡️</div>
+                    <h3 class="cap-title">Resilient Offline Fallback</h3>
+                </div>
+                <p class="cap-desc">
+                    If the Python ML microservice is unreachable, the system gracefully falls back to the deterministic rule engine without interrupting patient assessment.
+                </p>
+            </div>
+
+            <div class="cap-card">
+                <div class="cap-header">
+                    <div class="cap-icon">📜</div>
+                    <h3 class="cap-title">Complete Historical Audit Trail</h3>
+                </div>
+                <p class="cap-desc">
+                    Every analysis generates an immutable snapshot with timestamps, F1/F2/F3 scores, probabilities, and consensus status for clinical review.
+                </p>
+            </div>
+
+            <div class="cap-card">
+                <div class="cap-header">
+                    <div class="cap-icon">🔐</div>
+                    <h3 class="cap-title">Doctor Authentication</h3>
+                </div>
+                <p class="cap-desc">
+                    Secures patient health information behind server-side BCrypt credential verification, HTTP session filters, and strict role validation.
+                </p>
+            </div>
+
+            <div class="cap-card">
+                <div class="cap-header">
+                    <div class="cap-icon">📊</div>
+                    <h3 class="cap-title">Multi-Feature Genetic Encoding</h3>
+                </div>
+                <p class="cap-desc">
+                    Standardizes allelic combinations into validated numerical feature vectors for consistent interpretation across both runtime engines.
+                </p>
+            </div>
+
+            <div class="cap-card">
+                <div class="cap-header">
+                    <div class="cap-icon">🏥</div>
+                    <h3 class="cap-title">Research Dashboard UI</h3>
+                </div>
+                <p class="cap-desc">
+                    Clear visual cues distinguish low, moderate, and high risk phenotypes with intuitive navigation for hospital practitioners and researchers.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Architecture Section -->
+    <section id="technology" class="section">
+        <div class="section-header">
+            <span class="section-kicker">Architecture</span>
+            <h2 class="section-title">Technology & Infrastructure</h2>
+            <p class="section-desc">
+                Built on enterprise Java EE and modern scientific Python stacks.
+            </p>
+        </div>
+
+        <div class="tech-grid">
+            <div class="tech-box">
+                <h4>Java EE Servlets & JSP</h4>
+                <span class="tech-tag">Tomcat 9 • Servlet API 3.0</span>
+                <p>Enterprise request dispatching, session filters, JSP rendering, and deterministic rule evaluation using javax.servlet specification.</p>
+            </div>
+
+            <div class="tech-box">
+                <h4>Python ML Microservice</h4>
+                <span class="tech-tag">FastAPI • Scikit-Learn</span>
+                <p>Asynchronous REST API serving trained Random Forest models with empirical probability distribution calculations over 6 clinical features.</p>
+            </div>
+
+            <div class="tech-box">
+                <h4>Relational Database</h4>
+                <span class="tech-tag">MySQL 8 • Connector/J</span>
+                <p>ACID-compliant storage for patient demographic records, doctor credentials, and sequential prediction history audit logs.</p>
+            </div>
+
+            <div class="tech-box">
+                <h4>Security & Cryptography</h4>
+                <span class="tech-tag">BCrypt • Session Filter</span>
+                <p>State-of-the-art salted password hashing (BCrypt cost factor 12), session fixation prevention, and route protection filter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Scope Section -->
+    <section id="scope" class="section" style="background-color: var(--color-white); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+        <div class="section-header">
+            <span class="section-kicker">Project Boundary</span>
+            <h2 class="section-title">Pharmacogenomic Research Scope</h2>
+            <p class="section-desc">
+                Clarifying the exact biological and clinical boundaries of this academic prototype.
+            </p>
+        </div>
+
+        <div class="scope-box">
+            <h3 style="color: var(--color-navy); margin-bottom: 0.5rem; font-size: 1.25rem;">
+                Warfarin Pharmacogenomics Prototype
+            </h3>
+            <p style="color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                This system is explicitly focused on anticoagulation therapy risk modeling for <strong>Warfarin</strong>. Genetic and phenotype modeling is constrained to well-characterized polymorphisms:
+            </p>
+
+            <ul class="scope-list">
+                <li class="scope-item">
+                    <span class="scope-bullet">✓</span>
+                    <div>
+                        <strong>CYP2C9 (*1, *2, *3 alleles)</strong>: Models hepatic S-warfarin clearance and metabolizer status (Normal, Intermediate, Poor).
+                    </div>
+                </li>
+                <li class="scope-item">
+                    <span class="scope-bullet">✓</span>
+                    <div>
+                        <strong>VKORC1 (-1639G>A / rs9923231)</strong>: Models molecular vitamin K epoxide reductase subunit 1 sensitivity (G/G Normal, G/A Moderate, A/A High).
+                    </div>
+                </li>
+                <li class="scope-item">
+                    <span class="scope-bullet">✗</span>
+                    <div>
+                        <strong>Out of Scope: CYP4F2 & Other Genes</strong>: Does not evaluate CYP4F2, rs2108622, or other non-core polymorphic markers.
+                    </div>
+                </li>
+                <li class="scope-item">
+                    <span class="scope-bullet">✗</span>
+                    <div>
+                        <strong>Out of Scope: Prescriptive Dosing</strong>: Does NOT compute autonomous milligram dosages or replace professional anticoagulation monitoring.
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Prominent Disclaimer Banner -->
+    <div class="disclaimer-section">
+        <div class="disclaimer-wrapper">
+            <span class="disclaimer-badge">Academic Research Prototype Notice</span>
+            <h3 class="disclaimer-heading">Important Clinical & Research Disclaimer</h3>
+            <p class="disclaimer-body">
+                GeneSafeRx is developed solely as an educational and academic prototype for demonstrating pharmacogenomic decision-support methodologies. It is <strong>NOT</strong> an FDA-cleared, CE-marked, or clinically validated medical device. It must <strong>NOT</strong> be used as the sole basis for clinical treatment, prescribing decisions, or autonomous medication dosing. All therapeutic management must follow institutional protocols supervised by licensed medical professionals.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <span style="font-size: 1.4rem;">🧬</span>
+                        <span class="footer-title" style="margin-bottom: 0;">GeneSafeRx</span>
+                    </div>
+                    <p class="footer-desc">
+                        A dual-engine pharmacogenomics risk prediction platform integrating deterministic clinical guidelines and machine learning models for precision Warfarin response evaluation.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h5>System Navigation</h5>
+                    <ul class="footer-links">
+                        <li><a href="landing.html">Home</a></li>
+                        <li><a href="login.jsp">Doctor Login</a></li>
+                        <li><a href="#how-it-works">Clinical Pipeline</a></li>
+                        <li><a href="#capabilities">Capabilities</a></li>
+                        <li><a href="#technology">Technology Stack</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Research Focus</h5>
+                    <ul class="footer-links">
+                        <li><a href="#scope">Warfarin Response</a></li>
+                        <li><a href="#scope">CYP2C9 Metabolizers</a></li>
+                        <li><a href="#scope">VKORC1 Sensitivity</a></li>
+                        <li><a href="#about">CPIC Guidelines</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>
+                    © 2026 GeneSafeRx Research Project. Developed for academic and clinical research purposes.
+                </div>
+                <div>
+                    Target Platform: Apache Tomcat 9 • Servlet API 3.0 • MySQL 8
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
